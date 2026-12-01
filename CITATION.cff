@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this software and the accompanying manuscript, Emulating an extended Kalman filter for EEG frequency and amplitude: transfer from simulation to motor recordings."
+type: software
+title: "Emulating an extended Kalman filter for EEG frequency and amplitude: transfer from simulation to motor recordings"
+authors:
+  - name: EEG oscillator emulation contributors
+license: MIT
+repository-code: https://github.com/fazakis/eeg-oscillator-emulation
