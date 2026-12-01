@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv*/
+outputs/
+generated/
+emulation/data/
+emulation/pred/
+emulation/scores/
+schalk/edf/
+schalk/ica/
+schalk/prepared/
+schalk/scores/
