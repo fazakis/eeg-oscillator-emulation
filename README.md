@@ -1,65 +1,89 @@
-# Emulating an extended Kalman filter for EEG frequency and amplitude: transfer from simulation to motor recordings
+# Does an EEG oscillator tracker need participant-specific calibration? Parameter reuse, startup effects and learned emulation
 
-Reproduction code and results for the IEEE Access manuscript version. Six regressors learn the frequency and amplitude traces of a calibrated oscillator tracker. The synthetic study holds out each of 100 complete recordings; the external evaluation uses fixed models on 109 Schalk participants. The endpoint is agreement with the EKF, not validation against physiological ground truth.
+Reproduction code and numerical results for the IEEE Access manuscript and supplement. The study compares first- and second-minute EKF fits, a parameter set derived from 100 simulations, two observation-based proxies and six learned emulators on the same EEG. Schalk results cover 109 participants. The endpoint is agreement with the tracker, not physiological accuracy.
 
-## Install
+## Regenerate the paper from the results
 
-Use **Python 3.12** on Linux, a C++ compiler, and Git. From the repository root:
+No training, EEG download, Octave or GPU is necessary for the tables and figures. On Linux, install Python 3.12 and Poppler (including `pdftoppm`). From the repository root:
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
-pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-pip install -r requirements.txt
+pip install -r requirements-cpu.lock
+python3.12 -m venv .venv-fig
+.venv-fig/bin/pip install -r requirements-figures.txt
+bash exhibits/rebuild.sh
+```
+
+Files appear in `outputs/`. The checker compares table data rows with the typeset rows, compares the four vector figures by rendering at 144 dpi, and checks both original PNG digests. The distinct environments preserve the plotting versions used for the two sets of figures.
+
+| Item | Command from repository root |
+|---|---|
+| Table 1 and supplement opening table: discard intervals, including nonattainment | `python exhibits/table1.py` |
+| Table 2 and supplement opening table: late absolute frequency RMSE and storage-floor counts | `python exhibits/table2.py` |
+| Table 3: estimator NMSE by scoring window | `python exhibits/table3.py` |
+| Table 4: five-participant median and range of runtime | `python exhibits/table4.py` |
+| Figure 1: conditional cost profiles and fitted noise ratios | `.venv-fig/bin/python exhibits/figure1.py` |
+| Figure 2: post-startup errors and retest band | `.venv-fig/bin/python exhibits/figure2.py` |
+| Figure 3: C3 waveform and two-sample norm | `.venv-fig/bin/python exhibits/figure3.py` |
+| Supplement: relative-convergence figure | `.venv-fig/bin/python exhibits/relative.py` |
+| S1: first and five-consecutive-bin crossing percentiles | `python exhibits/s1.py` |
+| S3: six reconstructed S3b maps | `.venv-fig/bin/python exhibits/s3b_maps.py` |
+| S3: held-out estimator slope maps | `python scripts/slope-maps.py` |
+| S3: slope correlations | `python exhibits/s3.py` |
+| S5: Schalk and simulated data, both outputs (four tables) | `python exhibits/s5.py` |
+| S6: bounded participant scores | `python exhibits/s6.py` |
+| S6b: matched and mixed reuse by participant | `python exhibits/s6b.py` |
+| S7: first- and second-minute noise ratios and gain complements | `python exhibits/s7.py` |
+
+## Data and results
+
+- [PhysioNet EEG Motor Movement/Imagery Dataset v1.0.0](https://physionet.org/content/eegmmidb/1.0.0/): the downloader in `schalk/code/` verifies the provider's checksums. The ocular-only ICA procedure, reviewed components, gain matching and segment boundaries are included. The full task study uses R03–R14; the rest sensitivity check also downloads R01. The first minute of R03 and the second minute used for retest are excluded from matched scoring on R04–R14.
+- `simulation/`: seeded 38-channel EEG reconstruction and oscillator tracking. This is a reconstruction of the published design, not the original authors' simulator. `emulation/code/` contains the six architectures, held-out training and scoring code, and fitted models for transfer. Their training labels come from the bounded tracker.
+- `calibration/results/`: machine-readable companion to the supplement, organized by protocol name. `octave-audit/` contains the conditional grids and SQP endpoints; `endpoint-stability/` and `equal-minute/` contain half-minute fits, near-optimal pairs, and task/rest retests. `all-startup/`, `retest-proxies/` and `restart-summary/` contain window scores, precision checks, noise ratios, gains and reset times. `new-analysis/` contains the relative-convergence curves, estimator scores, and the plotted trace excerpt. `absolute/` contains tolerance events and late-run scores; `matched-reuse/` contains the 1,500 synthetic starts, the 100 selected fits and their independently evaluated channel costs, participant scores and reset-level results. The archived protocols retain their original terminology. `timing/` contains the measured participant-level durations, not machine-monitoring logs.
+- `results/`: recording- and channel-level results, synthetic calibration parameters, slope estimates, and measurements from the synthetic preprocessing sweep. Amplitudes are in arbitrary units on simulations and in µV on Schalk after undoing the input gain. A storage-limited difference is not a physiological validation.
+- `reference/`: [Kostoglou and Müller-Putz's original MATLAB sources](https://github.com/kyriakikostoglou/EKF-Oscillator-Tracking/tree/f6af8352d39a6ad99d40618acfcff9fc37a6a295), distributed under their MIT license. The calibration evaluates the original GA_EKFOT objective in GNU Octave with a compiled inner loop and an interpreted check on the selected fit. The best of 15 seeded SQP starts is not a proven global optimum or a run of MATLAB's GA/fmincon. The coordinate template comes from [MNE-Python](https://github.com/mne-tools/mne-python/blob/v1.7.1/mne/channels/data/montages/standard_1005.elc), with attribution in `simulation/MONTAGE-LICENSE`.
+
+## Rerun from recordings
+
+In addition to the CPU environment, install a C++17 compiler, Eigen 3 headers and GNU Octave (reference: 8.4). On Linux the compiled objective uses Octave's MEX ABI. Set `EIGEN_INCLUDE` if Eigen is not in `/usr/include/eigen3`. Use the separate simulation environment for seeded data generation:
+
+```sh
 python3.12 -m venv .venv-sim
 .venv-sim/bin/pip install -r requirements-simulation.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 bash scripts/build.sh
+bash calibration/build.sh
 ```
 
-The simulator and estimators use separate NumPy versions, as in the two original stages. The CPU wheel is sufficient for figures, tables and small checks. For full training or the reference neural inference backend, install the matching **CUDA** build of PyTorch 2.11.0 instead of the CPU wheel. Do not mix regenerated weights with the shipped weights during a validation run; run full training in a separate clone.
+For the reference training and full neural scoring backend, use the CUDA build of PyTorch 2.11.0 (CUDA 13.0); CPU regression checks use `requirements-cpu.lock`. Run full training in a separate clone: it writes refitted model files. Do not mix regenerated and distributed weights in the same validation.
 
-## Paper tables and figures
+```sh
+bash scripts/reproduce.sh
+.venv-sim/bin/python simulation/sweep_full.py
+python calibration/run.py all --jobs 4
+```
 
-These use only the results distributed here; no training, patient recordings or GPU are required. Outputs are written to `outputs/`.
+The local calibration runner executes, in dependency order, `profiles`, `halves`, `retests`, `cohort`, `absolute`, and `matched`. Run a stage separately with `python calibration/run.py STAGE` after its prerequisites. Use `--octave PATH` for a non-default Octave executable. Generated calibration files stay in the stage directories; the archived measurements in `calibration/results/` are separate. The bounded filter fixes measurement intensity at the calibration mean square and caps Q/R at 1,000. Matched uncapped reuse instead pools normalized uncapped simulation fits; it uses no Schalk data to choose parameters.
 
-| Manuscript item | Command |
-|---|---|
-| Table I: synthetic NMSE, IQR and RMSE | `python scripts/synthetic-table.py` |
-| Table II: Schalk NMSE, IQR and physical RMSE | `python scripts/schalk-table.py` |
-| Figure 1: held-out synthetic errors | `python scripts/synthetic-nmse.py` |
-| Figure 2: EKF and ridge on Cz | `python scripts/ridge-example.py` |
-| Figure 3: first-seed slope maps | `python scripts/slope-maps.py` |
-| Figure 4: real versus synthetic errors | `python scripts/schalk-nmse.py` |
-| Figure 5: S001 C3 example | `python scripts/schalk-traces.py` |
+**Compute:** The reference system used an Intel Core i9-14900 and RTX 5090 (32 GB). Allow at least 100 GB for regenerated recordings, with further space for held-out predictions and intermediate arrays. The CPU tables/figures run in seconds; the complete study includes hundreds of model fits and thousands of SQP starts. A full serial end-to-end wall time is not measured. On the five reported workloads the median 15-start human calibration took 17.5 s with parallel starts and 121.6 s with serial starts. To repeat the timing workloads after data preparation:
 
-`bash scripts/check_artifacts.sh` executes all seven commands. The SHA-256 manifest checks the two tables' LaTeX data rows and the five original manuscript PNGs byte-for-byte. `python scripts/verify_metrics.py` independently recombines all 45,600 synthetic and 83,712 real channel rows into the 1,200 recording and 1,308 participant scores, and recomputes paired bootstrap comparisons.
+```sh
+(cd calibration/timing && CUDA_VISIBLE_DEVICES='' taskset -c 4 python timing.py)
+python calibration/timing/octave_benchmark.py parallel
+python calibration/timing/octave_benchmark.py serial
+```
 
-## Reproduce the experiments
+Run on an otherwise idle machine and adapt CPU affinities to its topology if necessary. Compare durations only on equivalent hardware/workloads.
 
-- `simulation/`: seeded 500 Hz EEG generator, calibration, oscillator tracker, full-rate robust slopes and Hilbert comparison. Signal seeds are 21000–21099 and calibration seeds are 42000–42099. The generator reconstructs the published simulation design; it is **not** the original authors' unreleased generator.
-- `emulation/code/`: features, six model definitions, training loops, and held-out scoring. The six weights alongside `predict.py` are final fits on all 100 recordings, not held-out predictions. Training time-point seeds are 91000–91099. All architecture, optimizer, random-feature, and chunk-sampling settings are in the corresponding training scripts.
-- `schalk/code/`: downloads the original [PhysioNet data, version 1.0.0](https://physionet.org/content/eegmmidb/1.0.0/) and verifies the provider's SHA-256 checksums. Fits 32-component ocular ICA on the first calibration minute. The fixed zero-based reviewed component indices are in `reviewed.txt`. The gain uses the pooled synthetic first-minute RMS in `synth-rms.txt`; the full runner recomputes this value. Real EEG and materialized model predictions are not distributed.
-- `results/`: per-recording and per-electrode errors/slopes; actual synthetic and real calibration parameters; reviewed component indices and calibration gains; the numeric trace excerpts plotted in Figures 2 and 5; S3b correlations and slopes, plus the 5,760-row auxiliary synthetic preprocessing sweep.
-- `reference/`: the six MATLAB files of the [reference tracker](https://github.com/kyriakikostoglou/EKF-Oscillator-Tracking/tree/f6af8352d39a6ad99d40618acfcff9fc37a6a295), including their original MIT license. The EKF C++ implementation follows this tracker. The electrode coordinate template is from [MNE-Python 1.7.1](https://github.com/mne-tools/mne-python/blob/v1.7.1/mne/channels/data/montages/standard_1005.elc); see `simulation/MONTAGE-LICENSE`. For data attribution see Schalk et al., [BCI2000](https://doi.org/10.1109/TBME.2004.827072). For the underlying oscillator-tracking study see [Kostoglou et al.](https://doi.org/10.1371/journal.pcbi.1014112).
-
-**Full run:** `bash scripts/reproduce.sh` rebuilds all synthetic recordings, runs all six leave-one-recording-out analyses, refits all models, downloads Schalk task runs 03–14 and scores real participants. Regenerated CSVs appear in `outputs/`, separate from the shipped results. To run the auxiliary 20-recording factorial sweep, use `.venv-sim/bin/python simulation/sweep_full.py` after building the two C++ libraries. Its 720 output files in `generated/simulation/` each contain eight (sampling rate, standardization) conditions.
-
-**Requirements and time:** Reference hardware: Intel Core i9-14900 and RTX 5090 (32 GB). Allow at least 100 GB of free disk for a complete run and substantial RAM for parallel calibration and loading 100 recordings during training. The original, overlapping pipelines ran on the order of tens of minutes per study on this hardware. The sequential runner is not a speed benchmark. CPU training of every fold takes substantially longer; no full CPU runtime is claimed. Regenerating the seven paper artifacts takes seconds. The two representative CPU tests take a few minutes on reference hardware, plus the EDF download.
-
-## Representative checks
-
-Run in a fresh clone after installing both environments and compiling:
+## Smoke tests
 
 ```sh
 .venv-sim/bin/python tests/synthetic.py
 python tests/schalk.py
+bash tests/calibration.sh
 ```
 
-The first command regenerates seed 21000 from scratch, recalibrates the EKF and checks the four channel-slope correlations against the shipped CSV (absolute tolerance 5e-10 for its decimal precision). The second downloads S001's 12 task files, fits ICA, removes the two selected components, recalibrates the EKF and recomputes all 12 participant NMSEs. The manuscript does not specify a CPU-versus-CUDA tolerance for emulator NMSE. The CPU test uses a relative regression threshold of 0.02% for the GP and waveform networks; see [verification results](VERIFICATION.md) for the actual differences and the stricter reference-backend comparison. With the reference CUDA build, `python tests/schalk.py --cuda` checks the same evaluation against the original backend.
+[Verification](VERIFICATION.md) gives the measured results. The calibration test reruns seed 21000 and S001 from the prepared recordings, not from archived optimization endpoints. It evaluates all grid points and starts, independently checks the winning cost, and compares S001's two post-startup matched-reuse outputs on all eleven held-out runs. Set `OCTAVE` and `JOBS` to change the executable and parallelism. `python scripts/verify_metrics.py` independently recombines channel-level emulator metrics.
 
-**Optional upstream parity:** After both checks, run `python scripts/parity_input.py`, `octave-cli -qf reference/check.m` and `.venv-sim/bin/python simulation/parity.py`. These compare the independently implemented tracker with the upstream Octave-compatible code on every first-seed channel and the complete S001 C3 run-04 trace.
-
-**Use a frozen estimator without an EKF:** `python emulation/code/predict.py eeg.npy estimates.npz --model GP --rate 500` accepts a channels-by-samples array at the stated native rate. Inputs must use the training amplitude scale; native real EEG in microvolts requires the documented calibration gain. For an already filtered and resampled signal, use `--prepared --rate 120`. The predictor provides estimates, not physiological labels.
-
-For the exact CPU test installation on Linux x86-64, use `pip install -r requirements-cpu.lock` in the empty main environment. The reference GPU build uses CUDA 13.0 and cuDNN 9.19 with PyTorch 2.11.0.
+For attribution, see [the oscillator-tracking study](https://doi.org/10.1371/journal.pcbi.1014112), [the BCI2000 dataset paper](https://doi.org/10.1109/TBME.2004.827072) and [CITATION.cff](CITATION.cff).

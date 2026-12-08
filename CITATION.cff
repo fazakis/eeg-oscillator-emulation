@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Cite this software and the accompanying manuscript, Emulating an extended Kalman filter for EEG frequency and amplitude: transfer from simulation to motor recordings."
+message: "Cite this software and the accompanying manuscript, Does an EEG oscillator tracker need participant-specific calibration? Parameter reuse, startup effects and learned emulation."
 type: software
-title: "Emulating an extended Kalman filter for EEG frequency and amplitude: transfer from simulation to motor recordings"
+title: "Does an EEG oscillator tracker need participant-specific calibration? Parameter reuse, startup effects and learned emulation"
 authors:
   - name: EEG oscillator emulation contributors
 license: MIT

@@ -1,0 +1,2 @@
+*.csv whitespace=trailing-space,space-before-tab,cr-at-eol
+calibration/results/equal-minute/all-near-pairs.txt whitespace=trailing-space,space-before-tab,cr-at-eol

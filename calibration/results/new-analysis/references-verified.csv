@@ -1,0 +1,66 @@
+key,DOI,record,verified title or source URL
+kalman,10.1115/1.3662552,Crossref deposited record,A New Approach to Linear Filtering and Prediction Problems
+teacher,10.1371/journal.pcbi.1014112,Crossref deposited record,Opposing cortical forces: Alpha slowing and sensorimotor mu acceleration during motor-related BCI training
+phase,10.1109/5.135376,Crossref deposited record,Estimating and interpreting the instantaneous frequency of a signal. I. Fundamentals
+r32,10.1016/j.neuroimage.2023.120178,Crossref deposited record,Novel multivariate methods to track frequency shifts of neural oscillations in EEG/MEG recordings
+peak,10.1111/psyp.13064,Crossref deposited record,"Toward a reliable, automated method of individual alpha frequency (IAF) quantification"
+spectral,10.1038/s41593-020-00744-x,Crossref deposited record,Parameterizing neural power spectra into periodic and aperiodic components
+r2,10.1016/s1388-2457(00)00428-4,Crossref deposited record,Functional dissociation of lower and upper frequency mu rhythms in relation to voluntary limb movement
+r35,10.1007/bf01128838,Crossref deposited record,Spatiotemporal analysis of alpha frequency components with the ERD technique
+r1,10.1111/j.0013-9580.2003.12001.x,Europe PMC record,Induced oscillations in the alpha band: functional meaning.
+r5,10.1016/j.neuroimage.2005.12.003,Crossref deposited record,Mu rhythm (de)synchronization and EEG single-trial classification of different motor imagery tasks
+r3,10.1016/j.brainresrev.2006.06.003,Crossref deposited record,EEG alpha oscillations: The inhibition–timing hypothesis
+r42,10.3389/fnhum.2010.00186,Europe PMC record,Shaping functional architecture by oscillatory alpha activity: gating by inhibition.
+r10,10.1126/science.3992243,Crossref deposited record,"EEG Alpha Activity Reflects Attentional Demands, and Beta Activity Reflects Emotional and Cognitive Processes"
+r17,10.1111/j.1469-8986.1984.tb02325.x,Crossref deposited record,Peak Alpha Frequency of EEG during a Mental Task: Task Difficulty and Hemispheric Differences
+r21,10.3389/fnhum.2015.00695,Crossref deposited record,Higher Balance Task Demands are Associated with an Increase in Individual Alpha Peak Frequency
+r14,10.1016/j.neulet.2004.08.041,Crossref deposited record,Electroencephalographic peak alpha frequency correlates of cognitive traits
+r15,10.1016/j.clinph.2003.11.034,Crossref deposited record,Peak alpha frequency: an electroencephalographic measure of cognitive preparedness
+r31,10.1016/j.neuroscience.2017.07.037,Crossref deposited record,"State-dependent alpha peak frequency shifts: Experimental evidence, potential mechanisms and functional implications"
+r16,10.1016/j.neurobiolaging.2018.07.004,Crossref deposited record,Resting-state EEG power and connectivity are associated with alpha peak frequency slowing in healthy aging
+r30,10.1016/j.neuroimage.2019.02.067,Crossref deposited record,Frequency and power of human alpha oscillations drift systematically with time-on-task
+r45,10.1523/eneuro.0273-24.2024,Crossref deposited record,Dynamic Formation of a Posterior-to-Anterior Peak-Alpha-Frequency Gradient Driven by Two Distinct Processes
+r26,10.1186/s12868-017-0349-0,Crossref deposited record,Experience-dependent modulation of alpha and beta during action observation and motor imagery
+r40,10.1016/j.neuroimage.2010.03.022,Crossref deposited record,Neurophysiological predictor of SMR-based BCI performance
+r41,10.1109/tnsre.2012.2205707,Crossref deposited record,Pre-Stimulus Sensorimotor Rhythms Influence Brain–Computer Interface Classification Performance
+r38,10.1016/j.neuropsychologia.2020.107701,Crossref deposited record,Mental fatigue induced by prolonged motor imagery increases perception of effort and the activity of motor areas
+r39,10.3389/fnins.2021.773790,Crossref deposited record,Exploring Fatigue Effects on Performance Variation of Intensive Brain–Computer Interface Practice
+r47,10.1038/s41598-024-70609-x,Crossref deposited record,Chrono-EEG dynamics influencing hand gesture decoding: a 10-hour study
+r9,10.1016/j.biopsycho.2014.07.014,Crossref deposited record,"Effects of mental workload and fatigue on the P300, alpha and theta band power during operation of an ERP (P300) brain–computer interface"
+r36,10.1186/1475-925x-13-28,Crossref deposited record,Objective evaluation of fatigue by EEG spectral analysis in steady-state visual evoked potential-based brain-computer interfaces
+r44,10.1111/psyp.13805,Crossref deposited record,Inverse effects of time‐on‐task in task‐related and task‐unrelated theta activity
+decomp,10.1088/1741-2560/1/3/006,Crossref deposited record,Adaptive autoregressive identification with spectral power decomposition for studying movement-related activity in scalp EEG signals and basal ganglia local field potentials
+adapt,10.1016/j.jneumeth.2009.10.018,Crossref deposited record,Adaptive tracking of EEG oscillations
+smoother,10.1016/j.jneumeth.2009.08.012,Crossref deposited record,Measuring instantaneous frequency of local field potential oscillations using the Kalman smoother
+root,10.1186/s13634-020-00666-7,Crossref deposited record,Root tracking using time-varying autoregressive moving average models and sigma-point Kalman filters
+r33,10.1109/tnsre.2024.3483294,Crossref deposited record,Motor-Related EEG Analysis Using a Pole Tracking Approach
+sleep,10.3390/s24247881,Crossref deposited record,Model-Based Electroencephalogram Instantaneous Frequency Tracking: Application in Automated Sleep–Wake Stage Classification
+online,10.1515/bmt.2005.049,Crossref deposited record,Adaptive On-line Classification for EEG-based Brain Computer Interfaces with AAR parameters and band power estimates / Adaptive On-line Classification einer EEG-basierenden Gehirn-Computer Schnittstelle mit Adaptive Autoregressiven und Bandleistungsparametern
+brunner,10.1007/s11517-011-0828-x,Crossref deposited record,"A comparison of univariate, vector, bilinear autoregressive, and band power features for brain–computer interfaces"
+order,10.1088/1741-2560/5/2/006,Crossref deposited record,Sensorimotor rhythm-based brain–computer interface (BCI): model order selection for autoregressive spectral analysis
+r48,10.1109/86.895946,Crossref deposited record,Optimal spatial filtering of single trial EEG during imagined hand movement
+r49,10.1109/tbme.2005.851521,Crossref deposited record,Spatio-spectral filters for improving the classification of single trial EEG
+r50,10.1109/tbme.2006.883649,Crossref deposited record,Combined Optimization of Spatial and Temporal Filters for Improving Brain-Computer Interfacing
+r51,10.1088/1741-2560/8/3/036007,Crossref deposited record,Adaptive tracking of discriminative frequency components in electroencephalograms for a robust brain–computer interface
+schirr,10.1002/hbm.23730,Crossref deposited record,Deep learning with convolutional neural networks for EEG decoding and visualization
+eegnet,10.1088/1741-2552/aace8c,Crossref deposited record,EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces
+distillation,10.48550/arxiv.1503.02531,Crossref deposited record,Distilling the Knowledge in a Neural Network
+lstm,10.1162/neco.1997.9.8.1735,Crossref deposited record,Long Short-Term Memory
+tcn,10.48550/arxiv.1803.01271,Crossref deposited record,An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling
+mehra,10.1109/tac.1970.1099422,Verified scholarly article or proceedings record,https://cir.nii.ac.jp/crid/1361418519469864832
+odelson,10.1016/j.automatica.2005.09.006,Verified scholarly article or proceedings record,https://www.sciencedirect.com/science/article/pii/S0005109805003262
+revach,10.1109/tsp.2022.3158588,Verified scholarly article or proceedings record,https://research.tue.nl/files/201346390/KalmanNet_Neural_Network_Aided_Kalman_Filtering_for_Partially_Known_Dynamics.pdf
+ridge,10.1080/00401706.1970.10488634,Crossref deposited record,Ridge Regression: Biased Estimation for Nonorthogonal Problems
+forest,10.1023/a:1010933404324,Crossref deposited record,Random Forests
+fourier,,Verified scholarly article or proceedings record,https://papers.nips.cc/paper/2007/hash/013a006f03dbc5392effeb8f18fda755-Abstract.html
+adamw,10.48550/arxiv.1711.05101,Crossref deposited record,Decoupled Weight Decay Regularization
+r54,10.1109/tbme.2004.827072,Crossref deposited record,BCI2000: A General-Purpose Brain-Computer Interface (BCI) System
+physio,10.1161/01.cir.101.23.e215,Crossref deposited record,"PhysioBank, PhysioToolkit, and PhysioNet"
+r58,10.1162/089976699300016719,Crossref deposited record,Independent Component Analysis Using an Extended Infomax Algorithm for Mixed Subgaussian and Supergaussian Sources
+r59,10.1016/j.jneumeth.2003.10.009,Crossref deposited record,EEGLAB: an open source toolbox for analysis of single-trial EEG dynamics including independent component analysis
+r60,10.1016/j.neuroimage.2019.05.026,Crossref deposited record,"ICLabel: An automated electroencephalographic independent component classifier, dataset, and website"
+picard,10.1109/tsp.2018.2844203,Crossref deposited record,Faster Independent Component Analysis by Preconditioning With Hessian Approximations
+filter,10.1016/j.jneumeth.2014.08.002,Crossref deposited record,Digital filter design for electrophysiological data – a practical approach
+r55,10.1038/s41597-023-02445-z,Crossref deposited record,A large EEG database with users’ profile information for motor imagery brain-computer interface research
+r56,10.3389/fnins.2020.00849,Crossref deposited record,"Analyzing and Decoding Natural Reach-and-Grasp Actions Using Gel, Water and Dry EEG Systems"
+r57,10.1088/1741-2552/ac689f,Crossref deposited record,Continuous 2D trajectory decoding from attempted movement: across-session performance in able-bodied and feasibility in a spinal cord injured participant

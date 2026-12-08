@@ -10,3 +10,13 @@ schalk/edf/
 schalk/ica/
 schalk/prepared/
 schalk/scores/
+calibration/*/bins/
+calibration/*/rows/
+calibration/*/checks/
+calibration/*/inputs/
+calibration/*/fits/
+calibration/*/validation/
+calibration/*/results/
+calibration/**/*.so
+calibration/**/*.mex
+calibration/*/*.npy

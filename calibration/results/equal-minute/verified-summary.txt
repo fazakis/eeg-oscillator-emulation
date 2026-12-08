@@ -1,0 +1,29 @@
+   cohort  contrast     output   N   NMSE full    NMSE -5s  %SSE 2s  %SSE 5s  %SSE 10s   RMSE full    RMSE -5s  peak<5s N
+   Schalk      task  frequency  10    0.007128  0.00012499   82.085   98.413    99.879    0.035349   0.0044874         10
+   Schalk      task  amplitude  10  9.1161e-10  1.5757e-23      100      100       100  0.00044426  3.1885e-11         10
+   Schalk      rest  frequency  10    0.010039  0.00012356   83.076   98.201     99.86    0.046964   0.0047211         10
+   Schalk      rest  amplitude  10   1.715e-07  2.3445e-20      100      100       100   0.0022428  4.3625e-10          9
+   Schalk       cap  frequency  10   0.0056384  3.6753e-05    83.09    98.88     99.95    0.030228   0.0024472         10
+   Schalk       cap  amplitude  10  1.2571e-08  1.9779e-09   81.386   81.747    82.346   0.0010365  0.00062289         10
+   Schalk  near0.01  frequency   9  0.00031545  1.3535e-06   79.419   98.849    99.933   0.0074077  0.00054278          9
+   Schalk  near0.01  amplitude   9  9.4862e-07  3.3061e-17      100      100       100   0.0090554  3.5328e-08          9
+   Schalk   near0.1  frequency  10   0.0004563  2.9068e-06   76.478   98.773    99.931   0.0094849  0.00076072         10
+   Schalk   near0.1  amplitude  10  1.0171e-06  1.1306e-16      100      100       100    0.010479  6.4901e-08         10
+synthetic      task  frequency   5   0.0014797  1.0781e-06   97.898   99.936    99.999    0.021335  0.00057492          5
+synthetic      task  amplitude   5  1.5791e-10  4.3122e-20      100      100       100  9.6107e-06  1.5399e-10          5
+synthetic       cap  frequency   5   0.0023889  3.2419e-06   98.532   99.863    99.992    0.029054   0.0010179          5
+synthetic       cap  amplitude   5  1.6121e-09  1.5413e-09   4.5873   4.8511     5.277  3.0911e-05  3.0451e-05          5
+synthetic  near0.01  frequency   5    0.000163  2.2024e-08   99.098   99.955    99.999   0.0072527    8.39e-05          5
+synthetic  near0.01  amplitude   5  4.2812e-11  1.7854e-15   99.985   99.985    99.985  5.1487e-06  3.2919e-08          5
+synthetic   near0.1  frequency   5  0.00092703  3.5442e-07   99.098   99.955    99.999    0.018983  0.00035093          5
+synthetic   near0.1  amplitude   5  1.6835e-10  1.7854e-15   99.985   99.985    99.985  9.7001e-06  3.2919e-08          5
+frequency cap largest peak (4.568232369629131, 'S109', 0.03333333333333333)
+frequency near0.01 largest peak (1.05205642527004, 'S109', 0.11666666666666667)
+frequency near0.1 largest peak (4.527914149882159, 'S073', 0.03333333333333333)
+frequency task largest peak (1.1869553751334552, 'S049', 0.5666666666666667)
+frequency rest largest peak (1.7488653390472138, 'S073', 0.11666666666666667)
+amplitude cap largest peak (18.140437783649777, 'S061', 0.016666666666666666)
+amplitude near0.01 largest peak (27.32062828307741, 'S109', 0.016666666666666666)
+amplitude near0.1 largest peak (27.32062828307741, 'S109', 0.016666666666666666)
+amplitude task largest peak (5.278724013178527, 'S013', 0.016666666666666666)
+amplitude rest largest peak (19.69631032246429, 'S061', 0.016666666666666666)
